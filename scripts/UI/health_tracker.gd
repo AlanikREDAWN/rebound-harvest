@@ -2,7 +2,7 @@ extends Node2D
 
 #@onready var player: Node2D = $"../.."
 
-@onready var player: CharacterBody2D = $".."
+@onready var player: CharacterBody2D = $"../../../"
 
 @onready var heart_1: Sprite2D = $heart1
 @onready var heart_2: Sprite2D = $heart2

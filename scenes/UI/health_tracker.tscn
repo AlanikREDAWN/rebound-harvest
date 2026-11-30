@@ -2,17 +2,39 @@
 
 [ext_resource type="Texture2D" uid="uid://bc7awo6175rx5" path="res://assets/UI/Heart.png" id="1_pnbus"]
 [ext_resource type="Script" uid="uid://cp8gteif6gx2d" path="res://scripts/UI/health_tracker.gd" id="1_ush18"]
+[ext_resource type="Shader" uid="uid://dudee6vuev1mm" path="res://shaders/health_tracker.gdshader" id="2_wmyfg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m38kj"]
+shader = ExtResource("2_wmyfg")
+shader_parameter/target_color = Color(0.019607844, 0.09019608, 0.23921569, 1)
+shader_parameter/replacement_color = Color(0.4509804, 0.09019608, 0.23921569, 1)
+shader_parameter/threshold = 0.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wmyfg"]
+shader = ExtResource("2_wmyfg")
+shader_parameter/target_color = Color(0.019607844, 0.09019608, 0.23921569, 1)
+shader_parameter/replacement_color = Color(0.4509804, 0.09019608, 0.23921569, 1)
+shader_parameter/threshold = 0.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nnwls"]
+shader = ExtResource("2_wmyfg")
+shader_parameter/target_color = Color(0.019607844, 0.09019608, 0.23921569, 1)
+shader_parameter/replacement_color = Color(0.4509804, 0.09019608, 0.23921569, 1)
+shader_parameter/threshold = 0.05
 
 [node name="HealthTracker" type="Node2D" unique_id=737553579]
 script = ExtResource("1_ush18")
 
 [node name="heart1" type="Sprite2D" parent="." unique_id=548569209]
+material = SubResource("ShaderMaterial_m38kj")
 texture = ExtResource("1_pnbus")
 
 [node name="heart2" type="Sprite2D" parent="." unique_id=1763815481]
+material = SubResource("ShaderMaterial_wmyfg")
 position = Vector2(40, 0)
 texture = ExtResource("1_pnbus")
 
 [node name="heart3" type="Sprite2D" parent="." unique_id=182106709]
+material = SubResource("ShaderMaterial_nnwls")
 position = Vector2(80, 0)
 texture = ExtResource("1_pnbus")

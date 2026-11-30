@@ -3,12 +3,28 @@
 [ext_resource type="Script" uid="uid://ckhtrrxuinfxr" path="res://scripts/enemies/enemy_spawner.gd" id="1_lmrsb"]
 [ext_resource type="Texture2D" uid="uid://d2awh5g4q3kvh" path="res://assets/sprites/enemies/Altar.png" id="2_pyd4i"]
 
+[sub_resource type="Gradient" id="Gradient_vtaks"]
+offsets = PackedFloat32Array(0.010775862, 0.032327585, 0.1961207, 0.33836207, 0.60991377, 0.6659483)
+colors = PackedColorArray(1, 0.73333335, 0.14117648, 1, 0.9488, 0.69578665, 0.13394824, 1, 0.8666667, 0.63555557, 0.12235295, 1, 0.2544343, 0.18658516, 0.035920136, 1, 0.043521672, 0.03191589, 0.006144237, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lmrsb"]
+gradient = SubResource("Gradient_vtaks")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oark8"]
 
 [node name="Node2D" type="Node2D" unique_id=1119074875]
 process_mode = 1
 script = ExtResource("1_lmrsb")
 id = "1"
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1433199953]
+position = Vector2(0, -37)
+scale = Vector2(1.5, 1.5)
+color = Color(1, 0, 0, 1)
+energy = 2.25
+texture = SubResource("GradientTexture2D_lmrsb")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=516730516]
 

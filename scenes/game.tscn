@@ -373,12 +373,12 @@ gradient = SubResource("Gradient_kvuet")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[sub_resource type="Gradient" id="Gradient_vtaks"]
+[sub_resource type="Gradient" id="Gradient_ca42v"]
 offsets = PackedFloat32Array(0.010775862, 0.032327585, 0.1961207, 0.33836207, 0.60991377, 0.6659483)
 colors = PackedColorArray(1, 0.73333335, 0.14117648, 1, 0.9488, 0.69578665, 0.13394824, 1, 0.8666667, 0.63555557, 0.12235295, 1, 0.2544343, 0.18658516, 0.035920136, 1, 0.043521672, 0.03191589, 0.006144237, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_1g0sc"]
-gradient = SubResource("Gradient_vtaks")
+gradient = SubResource("Gradient_ca42v")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
@@ -400,12 +400,12 @@ gradient = SubResource("Gradient_trtic")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[sub_resource type="Gradient" id="Gradient_ir15t"]
+[sub_resource type="Gradient" id="Gradient_264po"]
 offsets = PackedFloat32Array(0, 0.065607734, 0.13190608, 0.22720994, 0.4122928, 1)
 colors = PackedColorArray(1, 0.8509804, 0.38431373, 1, 0.75024736, 0.63844573, 0.28833035, 1, 0.6057623, 0.51549184, 0.23280278, 1, 0.44332963, 0.37726486, 0.17037767, 1, 0.26312155, 0.22391129, 0.10112122, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_icnw2"]
-gradient = SubResource("Gradient_ir15t")
+gradient = SubResource("Gradient_264po")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0, 0)
@@ -798,6 +798,10 @@ size = Vector2(150, 179)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k6jfe"]
 size = Vector2(129, 147)
 
+[sub_resource type="Environment" id="Environment_k6jfe"]
+background_mode = 3
+glow_enabled = true
+
 [node name="Game" type="Node2D" unique_id=473160963]
 process_mode = 3
 script = ExtResource("1_lnu2h")
@@ -805,8 +809,8 @@ metadata/_tc_uuid = "961778262697202723"
 
 [node name="Night" type="Sprite2D" parent="." unique_id=1061335086]
 z_index = -100
-position = Vector2(4483.5005, 1651.0002)
-scale = Vector2(10.331001, 5.0740004)
+position = Vector2(4462.0005, 1123.5)
+scale = Vector2(13.864001, 7.565)
 texture = ExtResource("2_u5sy4")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=170114458]
@@ -895,671 +899,676 @@ tile_set = SubResource("TileSet_p57ef")
 process_mode = 1
 color = Color(0.326184, 0.326184, 0.32618397, 1)
 
-[node name="EnemySpawn" parent="." unique_id=1473717445 instance=ExtResource("6_p57ef")]
+[node name="EnemySpawners" type="Node2D" parent="." unique_id=957296580]
+
+[node name="EnemySpawn" parent="EnemySpawners" unique_id=1473717445 instance=ExtResource("6_p57ef")]
 position = Vector2(640, 235)
 
-[node name="EnemySpawn4" parent="." unique_id=544648158 instance=ExtResource("6_p57ef")]
-position = Vector2(3092, 1077)
-id = "4"
+[node name="EnemySpawn2" parent="EnemySpawners" unique_id=715080020 instance=ExtResource("6_p57ef")]
+position = Vector2(1386, 480)
+id = "2"
 
-[node name="EnemySpawn5" parent="." unique_id=917049686 instance=ExtResource("6_p57ef")]
-position = Vector2(3887, 1357)
-id = "5"
-
-[node name="EnemySpawn6" parent="." unique_id=1119074875 instance=ExtResource("6_p57ef")]
-position = Vector2(6512, 1965)
-id = "6"
-
-[node name="EnemySpawn7" parent="." unique_id=375581117 instance=ExtResource("6_p57ef")]
-position = Vector2(7292, 1962)
-id = "7"
-
-[node name="EnemySpawn8" parent="." unique_id=2046700896 instance=ExtResource("6_p57ef")]
-position = Vector2(8189, 1962)
-id = "8"
-
-[node name="EnemySpawn3" parent="." unique_id=1561141484 instance=ExtResource("6_p57ef")]
+[node name="EnemySpawn3" parent="EnemySpawners" unique_id=1561141484 instance=ExtResource("6_p57ef")]
 position = Vector2(2228, 788)
 id = "3"
 
-[node name="EnemySpawn2" parent="." unique_id=715080020 instance=ExtResource("6_p57ef")]
-position = Vector2(1386, 480)
-id = "2"
+[node name="EnemySpawn4" parent="EnemySpawners" unique_id=544648158 instance=ExtResource("6_p57ef")]
+position = Vector2(3092, 1077)
+id = "4"
+
+[node name="EnemySpawn5" parent="EnemySpawners" unique_id=917049686 instance=ExtResource("6_p57ef")]
+position = Vector2(3887, 1357)
+id = "5"
+
+[node name="EnemySpawn6" parent="EnemySpawners" unique_id=1119074875 instance=ExtResource("6_p57ef")]
+position = Vector2(6512, 1965)
+id = "6"
+
+[node name="EnemySpawn7" parent="EnemySpawners" unique_id=375581117 instance=ExtResource("6_p57ef")]
+position = Vector2(7292, 1962)
+id = "7"
+
+[node name="EnemySpawn8" parent="EnemySpawners" unique_id=2046700896 instance=ExtResource("6_p57ef")]
+position = Vector2(8189, 1962)
+id = "8"
 
 [node name="Brother" parent="." unique_id=1242596473 instance=ExtResource("8_gee14")]
 position = Vector2(4766, 1652)
 
-[node name="Node2D2" type="Node2D" parent="." unique_id=1283894536]
+[node name="LightingAndLamps" type="Node2D" parent="." unique_id=1283894536]
 
-[node name="Lighting" type="Node2D" parent="Node2D2" unique_id=59463887]
+[node name="Lighting" type="Node2D" parent="LightingAndLamps" unique_id=59463887]
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting" unique_id=966601080]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=966601080]
 position = Vector2(16, -106)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D" unique_id=204360779]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D" unique_id=204360779]
 position = Vector2(20, -44)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D" unique_id=1106277659]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D" unique_id=1106277659]
 position = Vector2(-42, -1)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D" unique_id=1031900022]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D" unique_id=1031900022]
 position = Vector2(-111, -50)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=537651928]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=537651928]
 position = Vector2(41, 2)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=934113757]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=934113757]
 position = Vector2(-19, 55)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1592145617]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1592145617]
 position = Vector2(30, -4)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1648948987]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1648948987]
 position = Vector2(222, 46)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1866529984]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1866529984]
 position = Vector2(40, 0)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=989628709]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=989628709]
 position = Vector2(-20, 60)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1859215577]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1859215577]
 position = Vector2(32, -15)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1949293443]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1949293443]
 position = Vector2(154, 35)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1580466881]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1580466881]
 position = Vector2(42, -1)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=699231056]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=699231056]
 position = Vector2(-19, 46)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1052120153]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1052120153]
 position = Vector2(138, 2)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=756072507]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=756072507]
 position = Vector2(41, 1)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1135944890]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1135944890]
 position = Vector2(-19, 60)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=163721969]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=163721969]
 position = Vector2(30, -10)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=483416750]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=483416750]
 position = Vector2(92, 13)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1065513049]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1065513049]
 position = Vector2(40, 5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=854405150]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=854405150]
 position = Vector2(-20, 41)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1236844670]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1236844670]
 position = Vector2(139, 4)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1394905560]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1394905560]
 position = Vector2(41, 0)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1380051522]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1380051522]
 position = Vector2(-5, 55)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=2039187210]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=2039187210]
 position = Vector2(162, 50)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1335608132]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1335608132]
 position = Vector2(-22, -45)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1216740196]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lighting/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D/PointLight2D" unique_id=1216740196]
 position = Vector2(41, 3)
 energy = 1.5
 texture = SubResource("GradientTexture2D_4pgbq")
 texture_scale = 3.0
 
-[node name="PointLight2D2" type="PointLight2D" parent="Node2D2/Lighting" unique_id=793021610]
+[node name="PointLight2D2" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=793021610]
 position = Vector2(1186, 311)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D3" type="PointLight2D" parent="Node2D2/Lighting" unique_id=168912080]
+[node name="PointLight2D3" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=168912080]
 position = Vector2(1164, 249)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D4" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1410674901]
+[node name="PointLight2D4" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1410674901]
 position = Vector2(1203, 249)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D5" type="PointLight2D" parent="Node2D2/Lighting" unique_id=618467256]
+[node name="PointLight2D5" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=618467256]
 position = Vector2(1213, 301)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D6" type="PointLight2D" parent="Node2D2/Lighting" unique_id=72097868]
+[node name="PointLight2D6" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=72097868]
 position = Vector2(1357, 330)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D7" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1580831457]
+[node name="PointLight2D7" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1580831457]
 position = Vector2(1397, 330)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D8" type="PointLight2D" parent="Node2D2/Lighting" unique_id=948095111]
+[node name="PointLight2D8" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=948095111]
 position = Vector2(1376, 375)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D9" type="PointLight2D" parent="Node2D2/Lighting" unique_id=2107667775]
+[node name="PointLight2D9" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=2107667775]
 position = Vector2(1516, 376)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D10" type="PointLight2D" parent="Node2D2/Lighting" unique_id=279946546]
+[node name="PointLight2D10" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=279946546]
 position = Vector2(1556, 377)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D11" type="PointLight2D" parent="Node2D2/Lighting" unique_id=246888568]
+[node name="PointLight2D11" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=246888568]
 position = Vector2(1537, 436)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D12" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1353837589]
+[node name="PointLight2D12" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1353837589]
 position = Vector2(2836, 826)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D13" type="PointLight2D" parent="Node2D2/Lighting" unique_id=379537077]
+[node name="PointLight2D13" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=379537077]
 position = Vector2(2796, 826)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D14" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1565741326]
+[node name="PointLight2D14" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1565741326]
 position = Vector2(2817, 885)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D15" type="PointLight2D" parent="Node2D2/Lighting" unique_id=72496099]
+[node name="PointLight2D15" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=72496099]
 position = Vector2(2846, 876)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D16" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1625909790]
+[node name="PointLight2D16" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1625909790]
 position = Vector2(2676, 778)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D17" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1697984217]
+[node name="PointLight2D17" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1697984217]
 position = Vector2(2636, 778)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D18" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1843137320]
+[node name="PointLight2D18" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1843137320]
 position = Vector2(2656, 822)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D19" type="PointLight2D" parent="Node2D2/Lighting" unique_id=650764021]
+[node name="PointLight2D19" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=650764021]
 position = Vector2(2389, 665)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D20" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1752011394]
+[node name="PointLight2D20" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1752011394]
 position = Vector2(2369, 723)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D21" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1170777459]
+[node name="PointLight2D21" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1170777459]
 position = Vector2(2348, 665)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D22" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1261361437]
+[node name="PointLight2D22" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1261361437]
 position = Vector2(2398, 717)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D23" type="PointLight2D" parent="Node2D2/Lighting" unique_id=706456086]
+[node name="PointLight2D23" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=706456086]
 position = Vector2(2227, 616)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D24" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1205941405]
+[node name="PointLight2D24" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1205941405]
 position = Vector2(2207, 660)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D25" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1232505401]
+[node name="PointLight2D25" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1232505401]
 position = Vector2(2187, 617)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D26" type="PointLight2D" parent="Node2D2/Lighting" unique_id=600544487]
+[node name="PointLight2D26" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=600544487]
 position = Vector2(1973, 521)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D27" type="PointLight2D" parent="Node2D2/Lighting" unique_id=631012142]
+[node name="PointLight2D27" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=631012142]
 position = Vector2(1932, 522)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D28" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1755629892]
+[node name="PointLight2D28" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1755629892]
 position = Vector2(1981, 571)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D29" type="PointLight2D" parent="Node2D2/Lighting" unique_id=960344547]
+[node name="PointLight2D29" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=960344547]
 position = Vector2(1952.0001, 579)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D30" type="PointLight2D" parent="Node2D2/Lighting" unique_id=360323933]
+[node name="PointLight2D30" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=360323933]
 position = Vector2(1793.0001, 519)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D31" type="PointLight2D" parent="Node2D2/Lighting" unique_id=85348538]
+[node name="PointLight2D31" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=85348538]
 position = Vector2(1812.0001, 473)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D32" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1653392536]
+[node name="PointLight2D32" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1653392536]
 position = Vector2(1772.0001, 474)
 scale = Vector2(3, 3)
 energy = 3.0
 texture = SubResource("GradientTexture2D_8k42k")
 
-[node name="PointLight2D33" type="PointLight2D" parent="Node2D2/Lighting" unique_id=522069911]
+[node name="PointLight2D33" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=522069911]
 position = Vector2(3050.9998, 921.99994)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="PointLight2D34" type="PointLight2D" parent="Node2D2/Lighting" unique_id=321211872]
+[node name="PointLight2D34" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=321211872]
 position = Vector2(3093, 923)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="PointLight2D35" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1697602717]
+[node name="PointLight2D35" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1697602717]
 position = Vector2(3072.0002, 965)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="PointLight2D36" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1435243841]
+[node name="PointLight2D36" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1435243841]
 position = Vector2(3213, 969)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="PointLight2D37" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1207422920]
+[node name="PointLight2D37" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1207422920]
 position = Vector2(3252.0002, 968)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="PointLight2D38" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1696086470]
+[node name="PointLight2D38" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1696086470]
 position = Vector2(3234, 1029)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="PointLight2D39" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1810294185]
+[node name="PointLight2D39" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1810294185]
 position = Vector2(3420.0002, 1050.0001)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="PointLight2D40" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1149359584]
+[node name="PointLight2D40" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1149359584]
 position = Vector2(3460, 1050.0001)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="PointLight2D41" type="PointLight2D" parent="Node2D2/Lighting" unique_id=599256243]
+[node name="PointLight2D41" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=599256243]
 position = Vector2(3441, 1094.0001)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="PointLight2D42" type="PointLight2D" parent="Node2D2/Lighting" unique_id=443155231]
+[node name="PointLight2D42" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=443155231]
 position = Vector2(3581, 1097.0001)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="PointLight2D43" type="PointLight2D" parent="Node2D2/Lighting" unique_id=66949921]
+[node name="PointLight2D43" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=66949921]
 position = Vector2(3621, 1096)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="PointLight2D44" type="PointLight2D" parent="Node2D2/Lighting" unique_id=594065233]
+[node name="PointLight2D44" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=594065233]
 position = Vector2(3602, 1156)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="PointLight2D45" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1386489159]
+[node name="PointLight2D45" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1386489159]
 position = Vector2(3630, 1147)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="PointLight2D46" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1528933557]
+[node name="PointLight2D46" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1528933557]
 position = Vector2(4580, 1433)
 scale = Vector2(2, 2)
 color = Color(1, 0.2, 0.078431375, 1)
 energy = 9.38
 texture = SubResource("GradientTexture2D_matgj")
 
-[node name="PointLight2D47" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1022383908]
+[node name="PointLight2D47" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1022383908]
 position = Vector2(4541, 1433)
 scale = Vector2(2, 2)
 color = Color(1, 0.2, 0.078431375, 1)
 energy = 9.38
 texture = SubResource("GradientTexture2D_matgj")
 
-[node name="PointLight2D48" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1145752533]
+[node name="PointLight2D48" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1145752533]
 position = Vector2(4562, 1491)
 scale = Vector2(2, 2)
 color = Color(1, 0.2, 0.078431375, 1)
 energy = 9.38
 texture = SubResource("GradientTexture2D_matgj")
 
-[node name="PointLight2D49" type="PointLight2D" parent="Node2D2/Lighting" unique_id=945868078]
+[node name="PointLight2D49" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=945868078]
 position = Vector2(4420, 1386)
 scale = Vector2(2, 2)
 color = Color(1, 0.2, 0.078431375, 1)
 energy = 9.38
 texture = SubResource("GradientTexture2D_matgj")
 
-[node name="PointLight2D50" type="PointLight2D" parent="Node2D2/Lighting" unique_id=231737074]
+[node name="PointLight2D50" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=231737074]
 position = Vector2(4379, 1386)
 scale = Vector2(2, 2)
 color = Color(1, 0.2, 0.078431375, 1)
 energy = 9.38
 texture = SubResource("GradientTexture2D_matgj")
 
-[node name="PointLight2D51" type="PointLight2D" parent="Node2D2/Lighting" unique_id=468503172]
+[node name="PointLight2D51" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=468503172]
 position = Vector2(4400, 1429)
 scale = Vector2(2, 2)
 color = Color(1, 0.2, 0.078431375, 1)
 energy = 9.38
 texture = SubResource("GradientTexture2D_matgj")
 
-[node name="PointLight2D52" type="PointLight2D" parent="Node2D2/Lighting" unique_id=2113948776]
+[node name="PointLight2D52" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=2113948776]
 position = Vector2(4212, 1304)
 scale = Vector2(2, 2)
 color = Color(1, 0.2, 0.078431375, 1)
 energy = 9.38
 texture = SubResource("GradientTexture2D_matgj")
 
-[node name="PointLight2D53" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1117029351]
+[node name="PointLight2D53" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1117029351]
 position = Vector2(4171, 1304)
 scale = Vector2(2, 2)
 color = Color(1, 0.2, 0.078431375, 1)
 energy = 9.38
 texture = SubResource("GradientTexture2D_matgj")
 
-[node name="PointLight2D54" type="PointLight2D" parent="Node2D2/Lighting" unique_id=2083395866]
+[node name="PointLight2D54" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=2083395866]
 position = Vector2(4194, 1364)
 scale = Vector2(2, 2)
 color = Color(1, 0.2, 0.078431375, 1)
 energy = 9.38
 texture = SubResource("GradientTexture2D_matgj")
 
-[node name="PointLight2D55" type="PointLight2D" parent="Node2D2/Lighting" unique_id=264899887]
+[node name="PointLight2D55" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=264899887]
 position = Vector2(4032, 1302)
 scale = Vector2(2, 2)
 color = Color(1, 0.2, 0.078431375, 1)
 energy = 9.38
 texture = SubResource("GradientTexture2D_matgj")
 
-[node name="PointLight2D56" type="PointLight2D" parent="Node2D2/Lighting" unique_id=1450471753]
+[node name="PointLight2D56" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=1450471753]
 position = Vector2(4053, 1258)
 scale = Vector2(2, 2)
 color = Color(1, 0.2, 0.078431375, 1)
 energy = 9.38
 texture = SubResource("GradientTexture2D_matgj")
 
-[node name="PointLight2D57" type="PointLight2D" parent="Node2D2/Lighting" unique_id=138129477]
+[node name="PointLight2D57" type="PointLight2D" parent="LightingAndLamps/Lighting" unique_id=138129477]
 position = Vector2(4012, 1259)
 scale = Vector2(2, 2)
 color = Color(1, 0.2, 0.078431375, 1)
 energy = 9.38
 texture = SubResource("GradientTexture2D_matgj")
 
-[node name="Lamp" type="Node2D" parent="Node2D2" unique_id=1745143883]
+[node name="Lamps" type="Node2D" parent="LightingAndLamps" unique_id=2146569630]
+z_index = 100
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D2/Lamp" unique_id=1114345100]
+[node name="Lamp" type="Node2D" parent="LightingAndLamps/Lamps" unique_id=1745143883]
+
+[node name="Sprite2D" type="Sprite2D" parent="LightingAndLamps/Lamps/Lamp" unique_id=1114345100]
 position = Vector2(-17, 28)
 texture = ExtResource("9_0tnpc")
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lamp" unique_id=1095325331]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lamps/Lamp" unique_id=1095325331]
 position = Vector2(-17, 3)
 scale = Vector2(1.5, 1.5)
 energy = 2.25
 texture = SubResource("GradientTexture2D_1g0sc")
 
-[node name="Lamp2" type="Node2D" parent="Node2D2" unique_id=1148951353]
+[node name="Lamp2" type="Node2D" parent="LightingAndLamps/Lamps" unique_id=1148951353]
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D2/Lamp2" unique_id=2109814912]
+[node name="Sprite2D" type="Sprite2D" parent="LightingAndLamps/Lamps/Lamp2" unique_id=2109814912]
 position = Vector2(461, 194)
 texture = ExtResource("9_0tnpc")
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lamp2" unique_id=734452477]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lamps/Lamp2" unique_id=734452477]
 position = Vector2(461, 169)
 scale = Vector2(1.5, 1.5)
 energy = 2.25
 texture = SubResource("GradientTexture2D_1g0sc")
 
-[node name="Lamp3" type="Node2D" parent="Node2D2" unique_id=285925949]
+[node name="Lamp3" type="Node2D" parent="LightingAndLamps/Lamps" unique_id=285925949]
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D2/Lamp3" unique_id=984091484]
+[node name="Sprite2D" type="Sprite2D" parent="LightingAndLamps/Lamps/Lamp3" unique_id=984091484]
 position = Vector2(1052, 404)
 texture = ExtResource("9_0tnpc")
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lamp3" unique_id=665760643]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lamps/Lamp3" unique_id=665760643]
 position = Vector2(1052, 379)
 scale = Vector2(1.5, 1.5)
 energy = 2.25
 texture = SubResource("GradientTexture2D_1g0sc")
 
-[node name="Lamp4" type="Node2D" parent="Node2D2" unique_id=821487982]
+[node name="Lamp4" type="Node2D" parent="LightingAndLamps/Lamps" unique_id=821487982]
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D2/Lamp4" unique_id=1552300058]
+[node name="Sprite2D" type="Sprite2D" parent="LightingAndLamps/Lamps/Lamp4" unique_id=1552300058]
 position = Vector2(1677, 620)
 texture = ExtResource("9_0tnpc")
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lamp4" unique_id=649814902]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lamps/Lamp4" unique_id=649814902]
 position = Vector2(1677, 594)
 scale = Vector2(2, 2)
 energy = 2.25
 texture = SubResource("GradientTexture2D_ch7ed")
 
-[node name="Lamp5" type="Node2D" parent="Node2D2" unique_id=2051551432]
+[node name="Lamp5" type="Node2D" parent="LightingAndLamps/Lamps" unique_id=2051551432]
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D2/Lamp5" unique_id=172404979]
+[node name="Sprite2D" type="Sprite2D" parent="LightingAndLamps/Lamps/Lamp5" unique_id=172404979]
 position = Vector2(2091, 768)
 texture = ExtResource("9_0tnpc")
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lamp5" unique_id=445902797]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lamps/Lamp5" unique_id=445902797]
 position = Vector2(2091, 742)
 scale = Vector2(2, 2)
 energy = 2.25
 texture = SubResource("GradientTexture2D_ch7ed")
 
-[node name="Lamp6" type="Node2D" parent="Node2D2" unique_id=852523009]
+[node name="Lamp6" type="Node2D" parent="LightingAndLamps/Lamps" unique_id=852523009]
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D2/Lamp6" unique_id=1742907912]
+[node name="Sprite2D" type="Sprite2D" parent="LightingAndLamps/Lamps/Lamp6" unique_id=1742907912]
 position = Vector2(2885, 1043)
 texture = ExtResource("9_0tnpc")
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lamp6" unique_id=1371319317]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lamps/Lamp6" unique_id=1371319317]
 position = Vector2(2885, 1017)
 scale = Vector2(2, 2)
 energy = 2.25
 texture = SubResource("GradientTexture2D_ch7ed")
 
-[node name="Lamp7" type="Node2D" parent="Node2D2" unique_id=1508362293]
+[node name="Lamp7" type="Node2D" parent="LightingAndLamps/Lamps" unique_id=1508362293]
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D2/Lamp7" unique_id=1822269823]
+[node name="Sprite2D" type="Sprite2D" parent="LightingAndLamps/Lamps/Lamp7" unique_id=1822269823]
 position = Vector2(3804, 1357)
 texture = ExtResource("9_0tnpc")
 
-[node name="PointLight2D58" type="PointLight2D" parent="Node2D2/Lamp7" unique_id=86755409]
+[node name="PointLight2D58" type="PointLight2D" parent="LightingAndLamps/Lamps/Lamp7" unique_id=86755409]
 position = Vector2(3804, 1331.0001)
 scale = Vector2(2.5, 2.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_lr1rr")
 
-[node name="Lamp8" type="Node2D" parent="Node2D2" unique_id=1323688501]
+[node name="Lamp8" type="Node2D" parent="LightingAndLamps/Lamps" unique_id=1323688501]
 
-[node name="PointLight2D58" type="PointLight2D" parent="Node2D2/Lamp8" unique_id=709712443]
+[node name="PointLight2D58" type="PointLight2D" parent="LightingAndLamps/Lamps/Lamp8" unique_id=709712443]
 position = Vector2(4751, 1668)
 scale = Vector2(2, 2)
 color = Color(1, 0.2, 0.078431375, 1)
 energy = 12.61
 texture = SubResource("GradientTexture2D_matgj")
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D2/Lamp8" unique_id=984305125]
+[node name="Sprite2D" type="Sprite2D" parent="LightingAndLamps/Lamps/Lamp8" unique_id=984305125]
 position = Vector2(4751, 1693)
 texture = ExtResource("9_0tnpc")
 
-[node name="Lamp9" type="Node2D" parent="Node2D2" unique_id=2134506650]
+[node name="Lamp9" type="Node2D" parent="LightingAndLamps/Lamps" unique_id=2134506650]
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D2/Lamp9" unique_id=1494849806]
+[node name="Sprite2D" type="Sprite2D" parent="LightingAndLamps/Lamps/Lamp9" unique_id=1494849806]
 position = Vector2(5379, 1471)
 texture = ExtResource("9_0tnpc")
 
-[node name="PointLight2D" type="PointLight2D" parent="Node2D2/Lamp9" unique_id=2085812068]
+[node name="PointLight2D" type="PointLight2D" parent="LightingAndLamps/Lamps/Lamp9" unique_id=2085812068]
 position = Vector2(5379, 1444)
 scale = Vector2(2, 2)
 color = Color(1, 1, 0.70980394, 1)
 energy = 3.0
 texture = SubResource("GradientTexture2D_bempp")
 
-[node name="Lamp10" type="Node2D" parent="Node2D2" unique_id=1236875124]
+[node name="Lamp10" type="Node2D" parent="LightingAndLamps/Lamps" unique_id=1236875124]
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D2/Lamp10" unique_id=696273240]
+[node name="Sprite2D" type="Sprite2D" parent="LightingAndLamps/Lamps/Lamp10" unique_id=696273240]
 position = Vector2(5915, 1286)
 texture = ExtResource("9_0tnpc")
 
-[node name="PointLight2D2" type="PointLight2D" parent="Node2D2/Lamp10" unique_id=159090015]
+[node name="PointLight2D2" type="PointLight2D" parent="LightingAndLamps/Lamps/Lamp10" unique_id=159090015]
 position = Vector2(5915, 1260)
 scale = Vector2(2, 2)
 color = Color(1, 1, 0.70980394, 1)
@@ -1849,13 +1858,16 @@ shape = SubResource("RectangleShape2D_ca42v")
 position = Vector2(9333.5, 1952.5)
 shape = SubResource("RectangleShape2D_k6jfe")
 
+[node name="Necklace" type="Sprite2D" parent="." unique_id=1022169855]
+position = Vector2(3474, 1247)
+texture = ExtResource("16_rysoc")
+
 [node name="BrokenGlassCane" type="Sprite2D" parent="." unique_id=781933231]
 position = Vector2(1463, 492)
 texture = ExtResource("15_ca42v")
 
-[node name="Necklace" type="Sprite2D" parent="." unique_id=1022169855]
-position = Vector2(3474, 1247)
-texture = ExtResource("16_rysoc")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=970217438]
+environment = SubResource("Environment_k6jfe")
 
 [connection signal="body_entered" from="rockSewerArea" to="." method="_on_rock_sewer_area_body_entered"]
 [connection signal="body_entered" from="SewerArea2D" to="." method="_on_sewer_area_2d_body_entered"]
