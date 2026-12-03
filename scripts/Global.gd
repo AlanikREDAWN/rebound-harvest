@@ -32,6 +32,7 @@ signal bullet_direction(direction)
 signal playerHit()
 signal gun_fired()
 signal gun_refreshed()
+signal spawner_depleted()
 
 var player_health
 var death = false

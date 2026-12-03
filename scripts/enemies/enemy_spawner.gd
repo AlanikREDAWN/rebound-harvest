@@ -4,6 +4,9 @@ extends Node2D
 
 @export var id : String
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
+@onready var point_light_2d: PointLight2D = $PointLight2D
+@onready var green: Sprite2D = $green
+@onready var red: Sprite2D = $red
 
 const REF_SPIDER: PackedScene = preload("res://scenes/enemies/base_enemy.tscn")
 const REF_ANGEL: PackedScene = preload("res://scenes/enemies/angel.tscn")
@@ -35,7 +38,11 @@ func _ready() -> void:
 	while self and enemyCount > 0:
 		spawn_enemy()
 		await get_tree().create_timer(WAIT_TIME).timeout
-
+	if enemyCount == 0:
+		Global.spawner_depleted.emit(id)
+		point_light_2d.color = Color("green")
+		green.visible = true
+		red.visible = false
 func _entered_screen() -> void:
 	onScreen = true
 

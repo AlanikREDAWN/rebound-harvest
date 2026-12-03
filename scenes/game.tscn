@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bqdv2k4dttpye" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://dmhcqnyy6dfub" path="res://assets/sprites/map_bg/THE FINAL ROAD.png" id="2_lnu2h"]
+[ext_resource type="FontFile" uid="uid://cn7xcb886i8lc" path="res://assets/fonts/ElegantTypewriterBold-BWnYG.ttf" id="2_ssvqc"]
 [ext_resource type="Texture2D" uid="uid://b4ykyjg10walv" path="res://assets/sprites/map_bg/Night.png" id="2_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://b16get58s0sny" path="res://assets/sprites/map_bg/Building.png" id="4_iywne"]
 [ext_resource type="PackedScene" uid="uid://dg38wjoijyh23" path="res://scenes/enemies/enemy_spawner.tscn" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://cttxvvadxgbi8" path="res://scenes/gate.tscn" id="6_rysoc"]
 [ext_resource type="PackedScene" uid="uid://bdtd3i1p60mh6" path="res://scenes/characters/brother.tscn" id="8_gee14"]
 [ext_resource type="Texture2D" uid="uid://dgsrr7kd5p42c" path="res://assets/sprites/map_bg/Lamp Post.png" id="9_0tnpc"]
 [ext_resource type="Script" uid="uid://bqpxnbu80wq0" path="res://scripts/main_music.gd" id="9_trtic"]
@@ -809,7 +811,7 @@ metadata/_tc_uuid = "961778262697202723"
 
 [node name="Night" type="Sprite2D" parent="." unique_id=1061335086]
 z_index = -100
-position = Vector2(4470, 1150)
+position = Vector2(4630, 1140)
 scale = Vector2(13.864001, 7.565)
 texture = ExtResource("2_u5sy4")
 
@@ -822,6 +824,7 @@ metadata/_tc_offline_added = true
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1502943921]
 process_mode = 1
+collision_mask = 0
 mass = 1000000.0
 gravity_scale = 0.0
 
@@ -939,6 +942,28 @@ id = "7"
 [node name="EnemySpawn8" parent="EnemySpawners" unique_id=2046700896 instance=ExtResource("6_p57ef")]
 position = Vector2(8189, 1962)
 id = "8"
+
+[node name="Gates" type="Node2D" parent="." unique_id=1201167856]
+
+[node name="Gate" parent="Gates" unique_id=2098698404 instance=ExtResource("6_rysoc")]
+position = Vector2(723, 256)
+gate_id = "1"
+
+[node name="Gate2" parent="Gates" unique_id=113832636 instance=ExtResource("6_rysoc")]
+position = Vector2(1432, 504)
+gate_id = "2"
+
+[node name="Gate3" parent="Gates" unique_id=1534636940 instance=ExtResource("6_rysoc")]
+position = Vector2(2295, 807)
+gate_id = "3"
+
+[node name="Gate4" parent="Gates" unique_id=1100392412 instance=ExtResource("6_rysoc")]
+position = Vector2(3150, 1105)
+gate_id = "4"
+
+[node name="Gate5" parent="Gates" unique_id=1765303253 instance=ExtResource("6_rysoc")]
+position = Vector2(3950, 1391)
+gate_id = "5"
 
 [node name="Brother" parent="." unique_id=1242596473 instance=ExtResource("8_gee14")]
 position = Vector2(4766, 1652)
@@ -1866,13 +1891,26 @@ shape = SubResource("RectangleShape2D_ca42v")
 position = Vector2(9333.5, 1952.5)
 shape = SubResource("RectangleShape2D_k6jfe")
 
-[node name="Necklace" type="Sprite2D" parent="." unique_id=1022169855]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=966988323]
+follow_viewport_enabled = true
+
+[node name="BrokenGlassCane" type="Sprite2D" parent="CanvasLayer" unique_id=781933231]
+position = Vector2(1463, 492)
+texture = ExtResource("15_ca42v")
+
+[node name="Necklace" type="Sprite2D" parent="CanvasLayer" unique_id=1022169855]
 position = Vector2(3474, 1247)
 texture = ExtResource("16_rysoc")
 
-[node name="BrokenGlassCane" type="Sprite2D" parent="." unique_id=781933231]
-position = Vector2(1463, 492)
-texture = ExtResource("15_ca42v")
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=967224086]
+offset_left = 177.0
+offset_top = 145.00002
+offset_right = 470.0
+offset_bottom = 356.0
+rotation = 0.33676836
+theme_override_fonts/normal_font = ExtResource("2_ssvqc")
+text = "bounce back by defeating all of your inner monsters to unlock each gate"
+horizontal_alignment = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=970217438]
 environment = SubResource("Environment_k6jfe")
