@@ -42,7 +42,7 @@ theme_override_fonts/normal_font = ExtResource("2_8v2ob")
 theme_override_font_sizes/normal_font_size = 48
 text = "When I find him…"
 
-[node name="Text" type="RichTextLabel" parent="." unique_id=2143060619 groups=["label"]]
+[node name="Text" type="RichTextLabel" parent="." unique_id=2143060619 groups=["label", "spawnText"]]
 offset_left = 97.0
 offset_top = 446.0
 offset_right = 710.0

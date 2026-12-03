@@ -9,9 +9,9 @@ var sewerTextCompleted = false
 
 var sewerAnimPlay = false
 
-#var rockTextInt: int = 1
-#var rockText = false
-#var rockTextCompleted =  false
+var rockTextInt: int = 1
+var rockText = false
+var rockTextCompleted =  false
 
 var spawnTextInt: float = 1.0
 var spawnText = true

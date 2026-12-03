@@ -267,6 +267,7 @@ func _process(delta: float) -> void:
 							Player.instance.find_child("BrotherText13").visible = true
 						13.5:
 							Player.instance.find_child("BrotherText13").visible = true
+							Global.brotherTextInt += 0.5
 						14.0:
 							Player.instance.find_child("BrotherText13").visible = false
 							Player.instance.find_child("BrotherText14").visible = true
@@ -286,16 +287,19 @@ func _process(delta: float) -> void:
 							Player.instance.find_child("BrotherText16").visible = true
 						16.5:
 							Player.instance.find_child("BrotherText16").visible = true
+							Global.brotherTextInt += 0.5
 						17.0:
 							Player.instance.find_child("BrotherText16").visible = false
 							Player.instance.find_child("BrotherText17").visible = true
 						17.5:
 							Player.instance.find_child("BrotherText17").visible = true
+							Global.brotherTextInt += 0.5
 						18.0:
 							Player.instance.find_child("BrotherText17").visible = false
 							Player.instance.find_child("BrotherText18").visible = true
 						18.5:
 							Player.instance.find_child("BrotherText18").visible = true
+							Global.brotherTextInt += 0.5
 						19.0:
 							Player.instance.find_child("BrotherText18").visible = false
 							Player.instance.find_child("BrotherText19").visible = true
@@ -432,6 +436,7 @@ func _process(delta: float) -> void:
 					get_tree().paused = false
 					Global.sewerTextCompleted = true
 	if Input.is_action_just_pressed("click"):
+		print("CLICK spawn before=", Global.spawnTextInt)
 		if Global.spawnText == true && Global.spawnTextInt <= 5.5:
 			Global.spawnTextInt += 0.5
 		if Global.brotherText == true && Global.brotherTextInt <= 21.5:

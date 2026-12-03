@@ -168,6 +168,7 @@ shape = SubResource("CircleShape2D_x77fm")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1633086111]
 stream = ExtResource("3_gp1hk")
+bus = &"SFX"
 metadata/_tc_offline_added = true
 
 [node name="CooldownTimer" type="Timer" parent="." unique_id=64032906]

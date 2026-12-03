@@ -42,7 +42,7 @@ theme_override_fonts/normal_font = ExtResource("2_j3pw5")
 theme_override_font_sizes/normal_font_size = 48
 text = " My life’s work"
 
-[node name="Text" type="RichTextLabel" parent="." unique_id=411333664 groups=["label"]]
+[node name="Text" type="RichTextLabel" parent="." unique_id=411333664 groups=["label", "spawnText"]]
 offset_left = 97.0
 offset_top = 446.0
 offset_right = 710.0

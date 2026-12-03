@@ -1623,6 +1623,7 @@ texture = SubResource("GradientTexture2D_bempp")
 [node name="MainMusic" type="AudioStreamPlayer" parent="." unique_id=721961664]
 stream = ExtResource("10_vtaks")
 autoplay = true
+bus = &"Music"
 script = ExtResource("9_trtic")
 
 [node name="Rock" type="Sprite2D" parent="." unique_id=480772171]

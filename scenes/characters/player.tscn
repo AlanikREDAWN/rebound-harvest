@@ -271,3 +271,4 @@ shape = SubResource("CircleShape2D_qlg0r")
 
 [node name="Hit" type="AudioStreamPlayer2D" parent="." unique_id=1634992761]
 stream = ExtResource("34_md1ol")
+volume_db = -10.0
