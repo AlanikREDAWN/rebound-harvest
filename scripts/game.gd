@@ -36,6 +36,7 @@ func _ready() -> void:
 	LabelManager.label_finished.connect(_on_any_label_finished)
 
 func _on_any_label_finished(label: RichTextLabel) -> void:
+	print("FINISHED ", label.get_path(), " spawn=", Global.spawnTextInt)
 	if label.is_in_group("spawnText"):
 		var in_typing_stage := is_equal_approx(fmod(Global.spawnTextInt, 1.0), 0.0)
 		var current := Player.instance.find_child("SpawnText%d" % int(Global.spawnTextInt), true, false)

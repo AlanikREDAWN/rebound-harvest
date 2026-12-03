@@ -965,6 +965,18 @@ gate_id = "4"
 position = Vector2(3950, 1391)
 gate_id = "5"
 
+[node name="Gate6" parent="Gates" unique_id=1321675962 instance=ExtResource("6_rysoc")]
+position = Vector2(6647, 1950)
+gate_id = "6"
+
+[node name="Gate7" parent="Gates" unique_id=1415290401 instance=ExtResource("6_rysoc")]
+position = Vector2(7415, 1950)
+gate_id = "7"
+
+[node name="Gate8" parent="Gates" unique_id=1159709246 instance=ExtResource("6_rysoc")]
+position = Vector2(8335, 1950)
+gate_id = "8"
+
 [node name="Brother" parent="." unique_id=1242596473 instance=ExtResource("8_gee14")]
 position = Vector2(4766, 1652)
 
@@ -1892,13 +1904,18 @@ position = Vector2(9333.5, 1952.5)
 shape = SubResource("RectangleShape2D_k6jfe")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=966988323]
+layer = 0
 follow_viewport_enabled = true
 
 [node name="BrokenGlassCane" type="Sprite2D" parent="CanvasLayer" unique_id=781933231]
-position = Vector2(1463, 492)
+z_index = -100
+z_as_relative = false
+position = Vector2(1542, 526)
 texture = ExtResource("15_ca42v")
 
 [node name="Necklace" type="Sprite2D" parent="CanvasLayer" unique_id=1022169855]
+z_index = -100
+z_as_relative = false
 position = Vector2(3474, 1247)
 texture = ExtResource("16_rysoc")
 
