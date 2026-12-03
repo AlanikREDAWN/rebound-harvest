@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://shpguo6qyshi"]
 
-[ext_resource type="Texture2D" uid="uid://sgta5mwmupth" path="res://assets/sprites/Story Elements/Necklace.png" id="1_8gaxs"]
+[ext_resource type="Texture2D" uid="uid://cvubl6nd6nd7k" path="res://assets/sprites/Story Elements/Necklace.png" id="1_8gaxs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wdbg0"]
 bg_color = Color(0, 0, 0, 0.78431374)
@@ -9,6 +9,7 @@ corner_radius_top_right = 50
 corner_detail = 20
 
 [node name="BrotherText16" type="CanvasLayer" unique_id=1262355251]
+process_mode = 3
 
 [node name="Panel" type="Panel" parent="." unique_id=387470736]
 anchors_preset = 12

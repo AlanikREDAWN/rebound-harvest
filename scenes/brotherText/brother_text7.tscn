@@ -10,6 +10,7 @@ corner_radius_top_right = 50
 corner_detail = 20
 
 [node name="BrotherText7" type="CanvasLayer" unique_id=1262355251]
+process_mode = 3
 
 [node name="Panel" type="Panel" parent="." unique_id=387470736]
 anchors_preset = 12
@@ -21,7 +22,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_wdbg0")
 
-[node name="Label" type="Label" parent="." unique_id=415394667]
+[node name="Name" type="Label" parent="." unique_id=415394667]
 offset_left = 37.0
 offset_top = 366.0
 offset_right = 184.0
@@ -30,13 +31,24 @@ theme_override_fonts/font = ExtResource("1_ymhl0")
 theme_override_font_sizes/font_size = 64
 text = "Ben"
 
-[node name="Label2" type="Label" parent="." unique_id=482248214]
+[node name="FullText" type="RichTextLabel" parent="." unique_id=1481819382]
+visible = false
 offset_left = 98.0
 offset_top = 446.0
 offset_right = 1072.0
 offset_bottom = 559.0
-theme_override_colors/font_color = Color(0, 0.78431374, 1, 1)
-theme_override_fonts/font = ExtResource("2_1h7xb")
-theme_override_font_sizes/font_size = 48
+theme_override_colors/default_color = Color(0, 0.78431374, 1, 1)
+theme_override_fonts/normal_font = ExtResource("2_1h7xb")
+theme_override_font_sizes/normal_font_size = 48
 text = "Your life’s work?"
-autowrap_mode = 3
+
+[node name="Text" type="RichTextLabel" parent="." unique_id=817370854 groups=["brotherText", "label"]]
+offset_left = 98.0
+offset_top = 446.0
+offset_right = 1072.0
+offset_bottom = 559.0
+theme_override_colors/default_color = Color(0, 0.78431374, 1, 1)
+theme_override_fonts/normal_font = ExtResource("2_1h7xb")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[type]Your life’s work?"

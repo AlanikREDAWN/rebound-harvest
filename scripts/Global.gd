@@ -3,22 +3,22 @@ extends Node
 enum Cutscenes {SPAWN, BROTHER, ROCK, SEWER}
 var cutscene = Cutscenes.SPAWN
 
-var sewerTextInt: int = 1
+var sewerTextInt: float = 1.0
 var sewerText = false
 var sewerTextCompleted = false
 
 var sewerAnimPlay = false
 
-var rockTextInt: int = 1
-var rockText = false
-var rockTextCompleted =  false
+#var rockTextInt: int = 1
+#var rockText = false
+#var rockTextCompleted =  false
 
-var spawnTextInt: int = 1
+var spawnTextInt: float = 1.0
 var spawnText = true
 var spawnTextCompleted = false
 
 var talkedToBrother = false
-var brotherTextInt: int = 1
+var brotherTextInt: float = 1.0
 var brotherText = false
 
 signal brotherEntered
