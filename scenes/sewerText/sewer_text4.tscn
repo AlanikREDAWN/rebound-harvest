@@ -7,6 +7,7 @@ corner_radius_top_right = 50
 corner_detail = 20
 
 [node name="SewerText4" type="CanvasLayer" unique_id=1262355251]
+process_mode = 3
 
 [node name="Panel" type="Panel" parent="." unique_id=387470736]
 anchors_preset = 12

@@ -10,6 +10,7 @@ corner_radius_top_right = 50
 corner_detail = 20
 
 [node name="SewerText1" type="CanvasLayer" unique_id=1262355251]
+process_mode = 3
 
 [node name="Panel" type="Panel" parent="." unique_id=387470736]
 anchors_preset = 12
@@ -40,7 +41,7 @@ theme_override_fonts/normal_font = ExtResource("2_oi3jj")
 theme_override_font_sizes/normal_font_size = 48
 text = "Shouldn’t have trusted him"
 
-[node name="Text" type="RichTextLabel" parent="." unique_id=1313569]
+[node name="Text" type="RichTextLabel" parent="." unique_id=1313569 groups=["label", "sewerText"]]
 offset_left = 98.0
 offset_top = 446.0
 offset_right = 1072.0

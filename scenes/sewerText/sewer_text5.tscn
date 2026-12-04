@@ -89,6 +89,7 @@ animations = [{
 }]
 
 [node name="SewerText5" type="CanvasLayer" unique_id=1262355251]
+process_mode = 3
 
 [node name="Panel" type="Panel" parent="." unique_id=387470736]
 anchors_preset = 12
@@ -120,7 +121,7 @@ theme_override_font_sizes/normal_font_size = 48
 text = "Nah, Imma do my own thing.
 "
 
-[node name="Text" type="RichTextLabel" parent="." unique_id=609215854]
+[node name="Text" type="RichTextLabel" parent="." unique_id=609215854 groups=["label", "sewerText"]]
 offset_left = 98.0
 offset_top = 446.0
 offset_right = 1072.0

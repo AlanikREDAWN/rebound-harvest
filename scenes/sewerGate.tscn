@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bdcx2kcjicckc"]
+
+[ext_resource type="Script" uid="uid://1qw0aiwu7vxt" path="res://scripts/gate.gd" id="1_lb6li"]
+[ext_resource type="Texture2D" uid="uid://csxtpwygc3ueu" path="res://assets/sprites/gate/cancello_aperto.png" id="2_b4ath"]
+[ext_resource type="Texture2D" uid="uid://cgw8g6tj4pfgg" path="res://assets/sprites/gate/cancello_chiuso.png" id="3_nc7du"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghoj6"]
+size = Vector2(20, 184)
+
+[node name="Gate" type="Node2D" unique_id=2098698404]
+script = ExtResource("1_lb6li")
+
+[node name="Area2D" type="StaticBody2D" parent="." unique_id=452350805]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1633402055]
+shape = SubResource("RectangleShape2D_ghoj6")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="Area2D/CollisionShape2D" unique_id=563033999]
+rect = Rect2(-10, -92, 20, 184)
+
+[node name="open" type="Sprite2D" parent="." unique_id=854712125]
+visible = false
+position = Vector2(-32, 0)
+texture = ExtResource("3_nc7du")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
+
+[node name="close" type="Sprite2D" parent="." unique_id=1006027091]
+position = Vector2(17, -2)
+texture = ExtResource("2_b4ath")
+region_enabled = true
+region_rect = Rect2(0, 0, 66, 64)
+
+[connection signal="screen_entered" from="Area2D/CollisionShape2D/VisibleOnScreenNotifier2D" to="." method="_entered_screen"]
+[connection signal="screen_exited" from="Area2D/CollisionShape2D/VisibleOnScreenNotifier2D" to="." method="_exited_screen"]

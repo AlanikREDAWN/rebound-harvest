@@ -45,8 +45,8 @@ text = "I worked so hard for that golden pipe"
 [node name="Text" type="RichTextLabel" parent="." unique_id=1665683736 groups=["label", "spawnText"]]
 offset_left = 97.0
 offset_top = 446.0
-offset_right = 1085.0
-offset_bottom = 501.0
+offset_right = 1119.0
+offset_bottom = 572.0
 theme_override_colors/default_color = Color(1, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("2_30426")
 theme_override_font_sizes/normal_font_size = 48

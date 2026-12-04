@@ -36,7 +36,8 @@ func _ready() -> void:
 	LabelManager.label_finished.connect(_on_any_label_finished)
 
 func _on_any_label_finished(label: RichTextLabel) -> void:
-	print("FINISHED ", label.get_path(), " spawn=", Global.spawnTextInt)
+	print("FINISHED ", label.get_path(), " groups=", label.get_groups(),
+	" spawn=", Global.spawnTextInt, " brother=", Global.brotherTextInt, " sewer=", Global.sewerTextInt)
 	if label.is_in_group("spawnText"):
 		var in_typing_stage := is_equal_approx(fmod(Global.spawnTextInt, 1.0), 0.0)
 		var current := Player.instance.find_child("SpawnText%d" % int(Global.spawnTextInt), true, false)
@@ -48,11 +49,11 @@ func _on_any_label_finished(label: RichTextLabel) -> void:
 		var current := Player.instance.find_child("BrotherText%d" % int(Global.brotherTextInt), true, false)
 		if in_typing_stage and current and current.is_ancestor_of(label):
 			Global.brotherTextInt += 0.5
-	#elif label.is_in_group("sewerText"):
-		#var in_typing_stage := is_equal_approx(fmod(Global.sewerTextInt, 1.0), 0.0)
-		#var current := Player.instance.find_child("SewerText%d" % int(Global.sewerTextInt), true, false)
-		#if in_typing_stage and current and current.is_ancestor_of(label):
-			#Global.sewerTextInt += 0.5
+	elif label.is_in_group("sewerText"):
+		var in_typing_stage := is_equal_approx(fmod(Global.sewerTextInt, 1.0), 0.0)
+		var current := Player.instance.find_child("SewerText%d" % int(Global.sewerTextInt), true, false)
+		if in_typing_stage and current and current.is_ancestor_of(label):
+			Global.sewerTextInt += 0.5
 
 func simulate_click(click_position: Vector2) -> void:
 	var click_event := InputEventMouseButton.new()
@@ -321,7 +322,7 @@ func _process(delta: float) -> void:
 							Player.instance.find_child("BrotherText21").visible = true
 							Player.instance.find_child("BrotherText21").find_child("FullText").visible = true
 							Player.instance.find_child("BrotherText21").find_child("Text").visible = false
-						var n when n > 21:
+						var n when n > 21.5:
 							Global.brotherText = false
 							Global.disableBrother.emit()
 			elif Global.brotherText == false:
@@ -382,32 +383,47 @@ func _process(delta: float) -> void:
 						Player.instance.find_child(sewerText).visible = false
 					
 					
-					match int(Global.sewerTextInt):
-						1:
+					match Global.sewerTextInt:
+						1.0:
 							for i in sewerTexts.size():
 								var sewerText = sewerTexts[i]
 								Player.instance.find_child(sewerText).visible = false
 								
 							Player.instance.find_child("SewerText1").visible = true
-						2:
+						1.5:
+							Player.instance.find_child("SewerText1").visible = true
+							Player.instance.find_child("SewerText1").find_child("FullText").visible = true
+							Player.instance.find_child("SewerText1").find_child("Text").visible = false
+						2.0:
 							for i in sewerTexts.size():
 								var sewerText = sewerTexts[i]
 								Player.instance.find_child(sewerText).visible = false
 								
 							Player.instance.find_child("SewerText2").visible = true
-						3:
+						2.5:
+							Player.instance.find_child("SewerText2").visible = true
+							Player.instance.find_child("SewerText2").find_child("FullText").visible = true
+							Player.instance.find_child("SewerText2").find_child("Text").visible = false
+						3.0:
 							for i in sewerTexts.size():
 								var sewerText = sewerTexts[i]
 								Player.instance.find_child(sewerText).visible = false
 								
 							Player.instance.find_child("SewerText3").visible = true
-						4:
+						3.5:
+							Player.instance.find_child("SewerText3").visible = true
+							Player.instance.find_child("SewerText3").find_child("FullText").visible = true
+							Player.instance.find_child("SewerText3").find_child("Text").visible = false
+						4.0:
 							for i in sewerTexts.size():
 								var sewerText = sewerTexts[i]
 								Player.instance.find_child(sewerText).visible = false
 								
 							Player.instance.find_child("SewerText4").visible = true
-						5:
+						4.5:
+							Player.instance.find_child("SewerText4").visible = true
+							Global.sewerTextInt += 0.5
+						5.0:
 							for i in sewerTexts.size():
 								var sewerText = sewerTexts[i]
 								Player.instance.find_child(sewerText).visible = false
@@ -418,15 +434,21 @@ func _process(delta: float) -> void:
 							if Global.sewerAnimPlay == false:
 								sewer_text.get_node("AnimatedSprite2D").play("default")
 								Global.sewerAnimPlay = true
-							
-							
-						6:
+						5.5:
+							Player.instance.find_child("SewerText5").visible = true
+							Player.instance.find_child("SewerText5").find_child("FullText").visible = true
+							Player.instance.find_child("SewerText5").find_child("Text").visible = false
+						6.0:
 							for i in sewerTexts.size():
 								var sewerText = sewerTexts[i]
 								Player.instance.find_child(sewerText).visible = false
 								
 							Player.instance.find_child("SewerText6").visible = true
-						var n when n > 6:
+						6.5:
+							Player.instance.find_child("SewerText6").visible = true
+							Player.instance.find_child("SewerText6").find_child("FullText").visible = true
+							Player.instance.find_child("SewerText6").find_child("Text").visible = false
+						var n when n > 6.5:
 							Global.sewerText = false
 		
 			elif Global.sewerText == false:
@@ -436,12 +458,13 @@ func _process(delta: float) -> void:
 					get_tree().paused = false
 					Global.sewerTextCompleted = true
 	if Input.is_action_just_pressed("click"):
+		print("CLICK sewer=", Global.sewerTextInt)
 		if Global.spawnText == true && Global.spawnTextInt <= 5.5:
 			Global.spawnTextInt += 0.5
 		if Global.brotherText == true && Global.brotherTextInt <= 21.5:
 			Global.brotherTextInt += 0.5
 		if Global.sewerText == true && Global.sewerTextInt <= 6.5:
-			Global.sewerTextInt += 1.0
+			Global.sewerTextInt += 0.5
 		#await label_done
 		#Global.spawnTextInt += 0.5
 

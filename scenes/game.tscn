@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b16get58s0sny" path="res://assets/sprites/map_bg/Building.png" id="4_iywne"]
 [ext_resource type="PackedScene" uid="uid://dg38wjoijyh23" path="res://scenes/enemies/enemy_spawner.tscn" id="6_p57ef"]
 [ext_resource type="PackedScene" uid="uid://cttxvvadxgbi8" path="res://scenes/gate.tscn" id="6_rysoc"]
+[ext_resource type="PackedScene" uid="uid://bdcx2kcjicckc" path="res://scenes/sewerGate.tscn" id="7_264po"]
 [ext_resource type="PackedScene" uid="uid://bdtd3i1p60mh6" path="res://scenes/characters/brother.tscn" id="8_gee14"]
 [ext_resource type="Texture2D" uid="uid://dgsrr7kd5p42c" path="res://assets/sprites/map_bg/Lamp Post.png" id="9_0tnpc"]
 [ext_resource type="Script" uid="uid://bqpxnbu80wq0" path="res://scripts/main_music.gd" id="9_trtic"]
@@ -965,16 +966,16 @@ gate_id = "4"
 position = Vector2(3950, 1391)
 gate_id = "5"
 
-[node name="Gate6" parent="Gates" unique_id=1321675962 instance=ExtResource("6_rysoc")]
-position = Vector2(6647, 1950)
+[node name="Gate6" parent="Gates" unique_id=1934843414 instance=ExtResource("7_264po")]
+position = Vector2(6647, 1951)
 gate_id = "6"
 
-[node name="Gate7" parent="Gates" unique_id=1415290401 instance=ExtResource("6_rysoc")]
-position = Vector2(7415, 1950)
+[node name="Gate7" parent="Gates" unique_id=1360179432 instance=ExtResource("7_264po")]
+position = Vector2(7399, 1951)
 gate_id = "7"
 
-[node name="Gate8" parent="Gates" unique_id=1159709246 instance=ExtResource("6_rysoc")]
-position = Vector2(8335, 1950)
+[node name="Gate8" parent="Gates" unique_id=1443755240 instance=ExtResource("7_264po")]
+position = Vector2(8282, 1951)
 gate_id = "8"
 
 [node name="Brother" parent="." unique_id=1242596473 instance=ExtResource("8_gee14")]
