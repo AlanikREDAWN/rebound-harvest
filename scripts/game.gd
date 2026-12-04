@@ -436,7 +436,6 @@ func _process(delta: float) -> void:
 					get_tree().paused = false
 					Global.sewerTextCompleted = true
 	if Input.is_action_just_pressed("click"):
-		print("CLICK spawn before=", Global.spawnTextInt)
 		if Global.spawnText == true && Global.spawnTextInt <= 5.5:
 			Global.spawnTextInt += 0.5
 		if Global.brotherText == true && Global.brotherTextInt <= 21.5:
