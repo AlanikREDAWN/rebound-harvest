@@ -48,11 +48,11 @@ func _on_any_label_finished(label: RichTextLabel) -> void:
 		var current := Player.instance.find_child("BrotherText%d" % int(Global.brotherTextInt), true, false)
 		if in_typing_stage and current and current.is_ancestor_of(label):
 			Global.brotherTextInt += 0.5
-	elif label.is_in_group("sewerText"):
-		var in_typing_stage := is_equal_approx(fmod(Global.sewerTextInt, 1.0), 0.0)
-		var current := Player.instance.find_child("SewerText%d" % int(Global.sewerTextInt), true, false)
-		if in_typing_stage and current and current.is_ancestor_of(label):
-			Global.sewerTextInt += 0.5
+	#elif label.is_in_group("sewerText"):
+		#var in_typing_stage := is_equal_approx(fmod(Global.sewerTextInt, 1.0), 0.0)
+		#var current := Player.instance.find_child("SewerText%d" % int(Global.sewerTextInt), true, false)
+		#if in_typing_stage and current and current.is_ancestor_of(label):
+			#Global.sewerTextInt += 0.5
 
 func simulate_click(click_position: Vector2) -> void:
 	var click_event := InputEventMouseButton.new()
@@ -382,7 +382,7 @@ func _process(delta: float) -> void:
 						Player.instance.find_child(sewerText).visible = false
 					
 					
-					match Global.sewerTextInt:
+					match int(Global.sewerTextInt):
 						1:
 							for i in sewerTexts.size():
 								var sewerText = sewerTexts[i]

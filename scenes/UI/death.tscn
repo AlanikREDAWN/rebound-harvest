@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cmv4s0i240yqg"]
 
 [ext_resource type="Script" uid="uid://crfumxnjrpglf" path="res://scripts/UI/death.gd" id="1_howet"]
+[ext_resource type="FontFile" uid="uid://dm37gtcl1g0u6" path="res://assets/fonts/DeaconFlock-z8gAL.ttf" id="2_328fe"]
+[ext_resource type="FontFile" uid="uid://cn7xcb886i8lc" path="res://assets/fonts/ElegantTypewriterBold-BWnYG.ttf" id="3_sx3sl"]
 
 [node name="Death" type="Control" unique_id=1024390411]
 layout_mode = 3
@@ -30,8 +32,11 @@ offset_top = 99.0
 offset_right = 142.0
 offset_bottom = 187.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 64
+theme_override_fonts/font = ExtResource("2_328fe")
+theme_override_font_sizes/font_size = 100
 text = "You DIED"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="main_menu" type="Button" parent="." unique_id=1050979470]
 layout_mode = 1
@@ -40,13 +45,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -91.0
-offset_top = -26.5
-offset_right = 91.0
-offset_bottom = 26.5
+offset_left = -126.75
+offset_top = -44.75
+offset_right = 126.75
+offset_bottom = 44.75
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 32
-text = "Quit"
+theme_override_fonts/font = ExtResource("3_sx3sl")
+theme_override_font_sizes/font_size = 48
+text = "Restart"
 
 [connection signal="pressed" from="main_menu" to="." method="_on_main_menu_pressed"]
